@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Automatidata Linear Regression | Mohammed Ali</title>
+    <meta
+      name="description"
+      content="Multiple linear regression case study predicting NYC taxi fare amount for Automatidata."
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../case-study.css" />
+  </head>
+  <body>
+    <nav>
+      <a class="nav-back" href="../../index.html#projects">back to portfolio</a>
+      <span class="nav-brand">// automatidata_linear_regression</span>
+      <ul class="nav-links">
+        <li><a href="#method">method</a></li>
+        <li><a href="#performance">performance</a></li>
+        <li><a href="#insights">insights</a></li>
+        <li><a href="#files">files</a></li>
+      </ul>
+    </nav>
+
+    <header class="hero">
+      <p class="hero-eyebrow">// multiple linear regression / google advanced data analytics</p>
+      <h1>Automatidata Linear Regression<br />NYC Taxi Fare Prediction</h1>
+      <p class="hero-sub">
+        Building a multiple linear regression model to estimate NYC taxi fare amounts before a ride begins, using trip,
+        route, passenger, vendor, and engineered time features.
+      </p>
+
+      <div class="stat-strip">
+        <div class="stat-card">
+          <div class="stat-label">test R2</div>
+          <div class="stat-value green">0.868</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">test MAE</div>
+          <div class="stat-value blue">$2.13</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">test RMSE</div>
+          <div class="stat-value blue">$3.79</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">full-data R2</div>
+          <div class="stat-value amber">0.891</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">dataset rows</div>
+          <div class="stat-value amber">22,699</div>
+        </div>
+      </div>
+
+      <div class="tag-row">
+        <span class="tag">Python</span>
+        <span class="tag">pandas</span>
+        <span class="tag">scikit-learn</span>
+        <span class="tag">statsmodels</span>
+        <span class="tag">linear regression</span>
+        <span class="tag">feature engineering</span>
+      </div>
+
+      <div class="actions">
+        <a class="button primary" href="automatidata-linear-regression.ipynb">download notebook</a>
+        <a class="button" href="executive-summary.pptx">executive summary</a>
+        <a class="button" href="2017_Yellow_Taxi_Trip_Data.csv">dataset</a>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="section" id="method">
+        <div class="section-header">
+          <span class="section-eyebrow">setup</span>
+          <h2>Regression Design</h2>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <div class="card-code">business_objective()</div>
+            <h3 class="card-title">Fare transparency</h3>
+            <p class="card-body">
+              TLC needed a model framework that could estimate fare amount before a trip, supporting rider transparency
+              and downstream prediction work.
+            </p>
+          </article>
+          <article class="card">
+            <div class="card-code">target = fare_amount</div>
+            <h3 class="card-title">Prediction target</h3>
+            <p class="card-body">
+              The dependent variable was taxi fare amount for 2017 Yellow Taxi trips.
+            </p>
+          </article>
+          <article class="card">
+            <div class="card-code">features()</div>
+            <h3 class="card-title">Key predictors</h3>
+            <p class="card-body">
+              Route-level mean distance, mean duration, passenger count, vendor indicators, and rush-hour flags were
+              used to explain fare variation.
+            </p>
+          </article>
+          <article class="card">
+            <div class="card-code">clean_transform_fit()</div>
+            <h3 class="card-title">Model workflow</h3>
+            <p class="card-body">
+              The project handled outliers, engineered route features, split train/test data, fit the regression model,
+              and evaluated predictive error.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="performance">
+        <div class="section-header">
+          <span class="section-eyebrow">results</span>
+          <h2>Model Performance</h2>
+        </div>
+        <table class="metric-table">
+          <thead>
+            <tr>
+              <th>Metric</th>
+              <th>Value</th>
+              <th>Interpretation</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="highlight">
+              <td class="model-name">Test R2 <span class="badge">strong fit</span></td>
+              <td class="green">0.868</td>
+              <td>The model explains 86.8% of test-set fare variance.</td>
+            </tr>
+            <tr>
+              <td class="model-name">Mean absolute error</td>
+              <td class="blue">$2.13</td>
+              <td>Average prediction error is roughly two dollars.</td>
+            </tr>
+            <tr>
+              <td class="model-name">Root mean squared error</td>
+              <td class="blue">$3.79</td>
+              <td>RMSE captures larger fare prediction errors.</td>
+            </tr>
+            <tr>
+              <td class="model-name">Full-data R2 after imputation</td>
+              <td class="amber">0.891</td>
+              <td>Post-processing improved explanatory power on the full dataset.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="section" id="insights">
+        <div class="section-header">
+          <span class="section-eyebrow">findings</span>
+          <h2>Key Insights</h2>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <h3 class="card-title">Route features drive fare</h3>
+            <p class="card-body">
+              Mean distance and mean duration were the most useful engineered predictors, capturing route-level fare
+              patterns.
+            </p>
+          </article>
+          <article class="card">
+            <h3 class="card-title">Prediction error is practical</h3>
+            <p class="card-body">
+              A test MAE of $2.13 suggests the model is useful for approximate fare estimation.
+            </p>
+          </article>
+          <article class="card">
+            <h3 class="card-title">Outliers need special handling</h3>
+            <p class="card-body">
+              Extreme fares, unusual trip durations, and flat-rate airport trips can distort a general linear model.
+            </p>
+          </article>
+          <article class="card">
+            <h3 class="card-title">Leakage should be monitored</h3>
+            <p class="card-body">
+              Future versions should ensure features used before a trip do not depend on information only known after a
+              ride ends.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-header">
+          <span class="section-eyebrow">stakeholder output</span>
+          <h2>Recommendations</h2>
+        </div>
+        <div class="rec-list">
+          <div class="rec-item">
+            <span class="rec-num">01</span>
+            <p class="rec-text">
+              <strong>Use the model for fare estimates.</strong> Present predicted fare as a planning estimate rather
+              than an exact charge.
+            </p>
+          </div>
+          <div class="rec-item">
+            <span class="rec-num">02</span>
+            <p class="rec-text">
+              <strong>Separate special trip types.</strong> Model airport and flat-rate trips separately to reduce error
+              from non-standard fare rules.
+            </p>
+          </div>
+          <div class="rec-item">
+            <span class="rec-num">03</span>
+            <p class="rec-text">
+              <strong>Improve feature availability.</strong> Use only predictors available before pickup when designing
+              production-facing estimates.
+            </p>
+          </div>
+          <div class="rec-item">
+            <span class="rec-num">04</span>
+            <p class="rec-text">
+              <strong>Benchmark against non-linear models.</strong> Compare linear regression with tree-based models to
+              capture non-linear fare patterns.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="files">
+        <div class="section-header">
+          <span class="section-eyebrow">deliverables</span>
+          <h2>Project Files</h2>
+        </div>
+        <div class="actions">
+          <a class="button primary" href="automatidata-linear-regression.ipynb">notebook</a>
+          <a class="button" href="2017_Yellow_Taxi_Trip_Data.csv">csv data</a>
+          <a class="button" href="executive-summary.pptx">powerpoint</a>
+          <a class="button" href="README.md">readme</a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span class="footer-left">Mohammed Ali / Statistical Data Analyst</span>
+      <div class="footer-links">
+        <a href="../../index.html">portfolio</a>
+        <a href="https://www.linkedin.com/in/mohammed-ali-84398b159/">linkedin</a>
+        <a href="https://github.com/Moilu3">github</a>
+      </div>
+    </footer>
+  </body>
+</html>
